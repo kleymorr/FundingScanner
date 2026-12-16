@@ -1,0 +1,50 @@
+{
+  "version": "stable-20261110",
+  "collector_module": "fundingscanner.stable_probe",
+  "collector_sha256": "33022524b02658c4bffcdffb9164730024d16cb93c6242d06a8b657b4a677afd",
+  "original_snapshot": "var/checks/healthy-backoff-reset-20261110/probe.py.before",
+  "reference_run_id": "ad1edad1-f19c-421a-91dd-70efaf375ae7",
+  "reference_summary": "var/probes/20261110T072802_062861Z_ad1edad1/summary.json",
+  "reference_summary_sha256": "a43400513dadff5b90fa431f9f5133b4bc3ed9ee2ef3789e828749b7a8393a9c",
+  "reference_seconds": 120.0115076660004,
+  "reference_quotes": {
+    "usable": 720,
+    "total": 720
+  },
+  "reference_funding": {
+    "usable": 1080,
+    "total": 1080
+  },
+  "quote_layout": "single",
+  "storage": "latest",
+  "publish_card": true,
+  "independent_bounded_recovery": true,
+  "funding_settings": "preserved from the reference collector; current shared source semantics retained",
+  "shared_module_sha256": {
+    "fundingscanner/model.py": "456c9dad9c6e6edc4dc61593331783521755026b87cd35dbf64c98b7aec0ef24",
+    "fundingscanner/pilot_bootstrap.py": "7998d859836d3ba7209abb43a9cfe11e9e260be55b27aebb83ffa7ff9a971e6f",
+    "fundingscanner/latest_store.py": "99005f66fca1b900bbd2bc1242298e0f3c3948b61f63a50ac5b8ff163d643c39",
+    "fundingscanner/source_policy.py": "bdc4f95be23eb5825321ae3931d4eef9dbfa774f0e127e8b4bfa23338dfbf582"
+  },
+  "experimental_collector_preserved_sha256": "e764a6cf3e6a8e1ba77cc70a8cbd2b21236c987a1080780c7623ebf0defb9d41",
+  "limitations": [
+    "Best observed 120-second run, not a long-term guarantee",
+    "Frozen collector entrypoint uses current shared model/transport/storage modules",
+    "No new live run performed"
+  ],
+  "retry_modes": {
+    "exponential": {
+      "module": "fundingscanner.stable_probe",
+      "path": "fundingscanner/stable_probe.py",
+      "sha256": "33022524b02658c4bffcdffb9164730024d16cb93c6242d06a8b657b4a677afd"
+    },
+    "fixed": {
+      "module": "fundingscanner.fixed_retry_probe",
+      "path": "fundingscanner/fixed_retry_probe.py",
+      "sha256": "58de972f41e9e499f605f2e711b8e49cdb638f6a8d858d3b7b7ca07931f2c1a0",
+      "base_seconds": 5,
+      "jitter_max_seconds": 1,
+      "scope": "binance:quotes"
+    }
+  }
+}

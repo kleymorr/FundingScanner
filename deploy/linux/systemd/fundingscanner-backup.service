@@ -1,0 +1,29 @@
+[Unit]
+Description=FundingScanner explicit database backup without pruning
+Requires=fundingscanner-db.service
+After=fundingscanner-db.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=fundingscanner
+Group=fundingscanner
+WorkingDirectory=/opt/fundingscanner
+EnvironmentFile=/etc/fundingscanner/server.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/fundingscanner/.local /opt/fundingscanner/var
+CPUAccounting=yes
+MemoryAccounting=yes
+StandardOutput=append:/opt/fundingscanner/var/log/server-fundingscanner-backup.log
+StandardError=inherit
+Type=oneshot
+ExecStart=/opt/fundingscanner/scripts/db backup
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

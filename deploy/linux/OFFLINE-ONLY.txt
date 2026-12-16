@@ -1,0 +1,1 @@
+Prepared 2026-11-07. Not installed/enabled on any server. No collection timers. No retention/pruning. Native Linux deployment and region/API reachability remain unverified.

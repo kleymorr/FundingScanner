@@ -1,0 +1,32 @@
+[Unit]
+Description=FundingScanner owner-only Mini App gateway
+Requires=fundingscanner-db.service
+After=fundingscanner-db.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=fundingscanner
+Group=fundingscanner
+WorkingDirectory=/opt/fundingscanner
+EnvironmentFile=/etc/fundingscanner/server.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/fundingscanner/.local /opt/fundingscanner/var
+CPUAccounting=yes
+MemoryAccounting=yes
+StandardOutput=append:/opt/fundingscanner/var/log/server-fundingscanner-web.log
+StandardError=inherit
+Type=simple
+ExecStart=/opt/fundingscanner/.venv/bin/python -u /opt/fundingscanner/scripts/server_runtime.py web
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

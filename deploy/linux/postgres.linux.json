@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 55432,
+  "restore_port": 55433,
+  "database": "funding_scanner",
+  "admin_user": "funding_admin",
+  "owner_user": "funding_owner",
+  "pg_bin": "/usr/lib/postgresql/18/bin"
+}

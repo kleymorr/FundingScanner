@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-31",
+  "scope": "offline documentation checks only",
+  "result": "PASS",
+  "planned_http_nominal": 41,
+  "planned_http_cap": 50,
+  "retry_reserve": 9,
+  "binance_known_weight_excluding_history_unknown": 27,
+  "binance_special_quota_requests": 7,
+  "planned_ws_connections": 3,
+  "ws_openings_cap": 6,
+  "local_links_checked": 8,
+  "live_market_requests_executed": 0,
+  "database_changes_executed": 0
+}

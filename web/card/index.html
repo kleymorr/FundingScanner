@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FundingScanner · карточка связки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#/" aria-label="FundingScanner, начало"><span class="brand-icon">ƒ</span>FundingScanner</a><a class="nav-button" id="open-settings" href="#/settings">Настройки</a></header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section id="home-page" aria-label="Главная">
+    <div class="intro"><div><p class="eyebrow">МЕЖБИРЖЕВЫЕ СВЯЗКИ</p><h1>Межбиржевые связки.</h1><p class="subtitle">Ценовое расхождение и фандинг — в одном сценарии.</p></div><span class="scope-tag">USDT perpetual</span></div>
+    <section class="opportunity-section" aria-label="Список связок">
+      <div class="section-line"><h2 id="list-heading">Связки</h2><div class="period" role="group" aria-label="Период фандинга"><button type="button" data-hours="1" aria-pressed="true">1 час</button><button type="button" data-hours="8" aria-pressed="false">8 часов</button></div></div>
+      <p class="list-help">По совместному результату после комиссий · от большего к меньшему</p>
+      <p id="list-status" role="status">Загружаем список…</p>
+      <div class="opportunity-grid" id="opportunity-list"></div>
+      <details id="diagnostic-section" class="diagnostic-section"><summary id="diagnostic-heading">Требуют проверки</summary><p>Эти связки не являются пригодными рекомендациями. <a href="#/settings">Проверить комиссии</a>.</p><div class="opportunity-grid" id="diagnostic-list"></div></details>
+      <details id="search-details" class="search-details" hidden><summary>Почему нет связок</summary><p id="list-excluded" class="list-help"></p></details>
+    </section>
+    <section class="opportunity-section pinned-section" id="pinned-section" aria-label="Закреплённые связки">
+      <div class="section-line"><h2>Закреплённые <span id="pins-count">0</span></h2><a href="#list-heading">К поиску</a></div>
+      <p class="list-help">Для наблюдения · закрепление не означает вход в сделку.</p>
+      <p id="pins-status" role="status">Загружаем закрепления…</p><p id="pins-error" role="alert" hidden></p>
+      <div class="opportunity-grid" id="pinned-list"></div>
+    </section>
+    </section>
+    <section id="detail-page" aria-label="Подробности связки" hidden>
+      <a class="back-link" id="detail-back" href="#/">← К связкам</a>
+    <section class="data-banner" aria-label="Статус данных"><span class="status-icon">◷</span><div><strong id="data-heading">Наблюдение за рынком</strong><p id="snapshot-date">Проверяем последние данные…</p><p id="data-age"></p></div><span class="status-label" id="data-label">ПРОВЕРЯЕМ ДАННЫЕ</span></section>
+    <h2 class="detail-title" id="detail-heading" tabindex="-1">Подробности · BTC</h2>
+    <div class="workspace">
+      <section class="card" aria-label="Карточка связки BTC" aria-busy="true" id="card">
+        <div class="card-header"><div class="coin-group"><span class="coin-icon" id="detail-icon">₿</span><div><h2><b id="detail-asset">BTC</b> <span>/ USDT</span></h2><p>Бессрочный контракт</p></div></div><div class="detail-actions"><span class="data-tag" id="data-tag">Проверяем данные</span><button type="button" id="detail-pin" class="pin-toggle" aria-pressed="false">Закрепить</button></div></div>
+        <div class="legs"><article class="leg long-leg"><div class="leg-heading"><span class="side-badge long">ЛОНГ ↗</span><a id="long-link" target="_blank" rel="noopener noreferrer"><span id="long-name">Binance</span> ↗</a></div><dl><div><dt>Ask</dt><dd id="long-ask">—</dd></div><div class="funding-row"><dt>Фандинг</dt><dd id="long-funding">—</dd></div></dl><div class="schedule"><span>Расчёт · <b id="long-interval">—</b></span><strong class="funding-date" id="long-next">—</strong><span class="funding-countdown" id="long-countdown">—</span></div><div class="turnover"><span>Оборот за 24 ч</span><strong id="long-turnover">—</strong></div><p class="reading-age" id="long-age">—</p></article>
+        <div class="direction-bridge"><button type="button" id="swap" aria-label="Поменять направления лонга и шорта" title="Поменять направления">⇄</button></div>
+        <article class="leg short-leg"><div class="leg-heading"><span class="side-badge short">ШОРТ ↘</span><a id="short-link" target="_blank" rel="noopener noreferrer"><span id="short-name">Bybit</span> ↗</a></div><dl><div><dt>Bid</dt><dd id="short-bid">—</dd></div><div class="funding-row"><dt>Фандинг</dt><dd id="short-funding">—</dd></div></dl><div class="schedule"><span>Расчёт · <b id="short-interval">—</b></span><strong class="funding-date" id="short-next">—</strong><span class="funding-countdown" id="short-countdown">—</span></div><div class="turnover"><span>Оборот за 24 ч</span><strong id="short-turnover">—</strong></div><p class="reading-age" id="short-age">—</p></article></div>
+        <div class="spread-grid"><div><span>Спред входа</span><strong id="entry-spread">—</strong><small>Ask лонга → Bid шорта</small></div><div><span>Спред выхода сейчас</span><strong id="exit-spread">—</strong><small>Bid лонга → Ask шорта</small></div></div>
+        <div class="scenario-section"><p id="detail-benefit" class="benefit-badge neutral">Проверяем данные</p><div class="section-line"><h3 id="scenario-heading">Сценарий по последним данным</h3></div>
+          
+          <div class="score"><div><p id="score-label">Совместная выгода · 1 час</p><strong id="score-value">—</strong></div><span id="score-note">Нужны комиссии</span></div>
+          <dl class="result-list"><div><dt>Схождение после комиссий</dt><dd id="price-result">—</dd></div><div><dt>Вклад фандинга за период</dt><dd id="funding-result">—</dd></div><div><dt>Совместный результат</dt><dd id="combined-result">—</dd></div><div class="rate-difference"><dt>Разница ставок фандинга</dt><dd id="rate-difference">—</dd></div></dl>
+          <p class="availability" id="availability">Комиссии обеих бирж ещё не заданы.</p>
+        </div>
+        <details class="assumptions"><summary>Как рассчитан сценарий <span>+</span></summary><div class="details-body"><p>Полное схождение к общей исполнимой цене <strong id="common-price">—</strong>. Закрытие — после выбранного периода.</p><p>Одинаковое количество базового актива в обеих сторонах. Доходность нормирована на сумму начальных номиналов, без плеча.</p><p>Для будущих выплат предполагаем текущие ставки и интервалы; база начисления — общая цена сценария. Будущая прибыль не гарантирована.</p><p id="events-text">—</p><p id="fees-text">—</p><p>Четыре исполнения: открытие и закрытие обеих сторон. Закрывающие комиссии оценены по сценарию. Лучшие котировки не подтверждают исполнение произвольного объёма; глубина и проскальзывание не учтены.</p><p>Положительный спред выхода — оставшееся расхождение цен, а не доход от немедленного закрытия. Разница ставок выражена в процентных пунктах за собственные интервалы.</p></div></details>
+        <details class="assumptions timestamps"><summary>Времена и качество данных <span>+</span></summary><div class="details-body" id="time-details"></div></details>
+      </section>
+
+    </div>
+    </section>
+    <section id="settings-page" aria-label="Настройки" hidden>
+      <a id="settings-back" class="back-link" href="#/">← На главную</a>
+      <h1 id="settings-heading" tabindex="-1">Настройки</h1>
+      <section class="fees-panel"><p class="eyebrow">НАСТРОЙКИ</p><h3>Биржи и комиссии</h3><p class="panel-caption">За одно исполнение, в процентах. Одна ставка применяется к открытию и закрытию.</p><form id="fee-form"><fieldset class="exchange-settings"><legend>Биржи для общего поиска</legend><label><input type="checkbox" id="exchange-binance" checked> Binance</label><label><input type="checkbox" id="exchange-bybit" checked> Bybit</label><label data-exchange-setting="okx" hidden><input type="checkbox" id="exchange-okx"> OKX</label><label data-exchange-setting="kucoin" hidden><input type="checkbox" id="exchange-kucoin"> KuCoin</label><label data-exchange-setting="gate" hidden><input type="checkbox" id="exchange-gate"> Gate</label></fieldset><label for="fee-binance">Binance <span>%</span></label><input id="fee-binance" name="binance" type="text" inputmode="decimal" maxlength="32" placeholder="Не задана" autocomplete="off"><label for="fee-bybit">Bybit <span>%</span></label><input id="fee-bybit" name="bybit" type="text" inputmode="decimal" maxlength="32" placeholder="Не задана" autocomplete="off"><label for="fee-okx" data-exchange-setting="okx" hidden>OKX <span>%</span></label><input id="fee-okx" name="okx" data-exchange-setting="okx" hidden type="text" inputmode="decimal" maxlength="32" placeholder="Не задана" autocomplete="off"><label for="fee-kucoin" data-exchange-setting="kucoin" hidden>KuCoin <span>%</span></label><input id="fee-kucoin" name="kucoin" data-exchange-setting="kucoin" hidden type="text" inputmode="decimal" maxlength="32" placeholder="Не задана" autocomplete="off"><label for="fee-gate" data-exchange-setting="gate" hidden>Gate <span>%</span></label><input id="fee-gate" name="gate" data-exchange-setting="gate" hidden type="text" inputmode="decimal" maxlength="32" placeholder="Не задана" autocomplete="off"><button class="primary" type="submit">Сохранить настройки</button><button id="reset" type="button" class="reset">Загрузить сохранённые</button></form><p id="settings-status" role="status"></p><p id="settings-error" role="alert" hidden></p><p class="scope-note" id="fee-scope">Сохраняются для следующих открытий. Пустая комиссия означает «не задана». Закреплённые связки остаются при отключении биржи.</p></section>
+    </section>
+    <footer>FundingScanner · личный проект <span>Сделки совершаются самостоятельно</span></footer>
+  </main>
+</body>
+</html>

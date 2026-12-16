@@ -1,0 +1,22 @@
+{
+	# HTTP error events can contain custom session headers; do not persist them.
+	log default {
+		exclude http.log.error
+	}
+}
+# Replace the hostname. DNS A must point here; publish AAAA only if IPv6 works.
+# Caddy obtains/renews HTTPS certificates. No access-log directive: do not log initData.
+scanner.example.com {
+	@privatePaths path /internal/* /.local/* /var/* /config/*
+	respond @privatePaths 404
+	request_body {
+		max_size 32KB
+	}
+	reverse_proxy 127.0.0.1:55801 {
+		# Preserve the public Host; the gateway checks Host and Origin exactly.
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 10s
+		}
+	}
+}

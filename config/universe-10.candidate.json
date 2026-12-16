@@ -1,0 +1,25 @@
+{
+  "status": "prepared_not_enabled",
+  "snapshot_at": "2026-11-07T09:40:18.953631+00:00",
+  "evidence": "var/checks/universe-preparation-20261107/selection.json",
+  "exchanges": [
+    "binance",
+    "bybit"
+  ],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "ZECUSDT",
+    "XRPUSDT",
+    "SOLUSDT",
+    "AKEUSDT",
+    "HYPEUSDT",
+    "NEARUSDT",
+    "1000PEPEUSDT",
+    "UAIUSDT"
+  ],
+  "ranking": "min_24h_turnover_usdt",
+  "minimum_turnover_exclusive_usdt": "1000000",
+  "automatic_rotation": false,
+  "requires_contract_identity_review_before_activation": true
+}

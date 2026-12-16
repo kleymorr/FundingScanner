@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+python3 -m venv "$root/.venv"
+printf '%s\n' 'Окружение .venv готово. Следующая команда: ./scripts/db init'
